@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeamTasks - Gestion de tâches d'équipe</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-tasks"></i> TeamTasks</h1>
+            <p>Organisez vos projets en équipe simplement</p>
+        </header>
+
+        <!-- Formulaire d'ajout de tâche -->
+        <section class="task-form-section">
+            <div class="form-container">
+                <h2><i class="fas fa-plus-circle"></i> Nouvelle tâche</h2>
+                <form id="taskForm" class="task-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="taskTitle">Titre *</label>
+                            <input type="text" id="taskTitle" name="title" required placeholder="Titre de la tâche">
+                        </div>
+                        <div class="form-group">
+                            <label for="taskPriority">Priorité</label>
+                            <select id="taskPriority" name="priority">
+                                <option value="basse">Basse</option>
+                                <option value="moyenne" selected>Moyenne</option>
+                                <option value="haute">Haute</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="taskDescription">Description</label>
+                        <textarea id="taskDescription" name="description" placeholder="Description détaillée de la tâche"></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="taskDeadline">Date limite</label>
+                            <input type="date" id="taskDeadline" name="deadline">
+                        </div>
+                        <div class="form-group">
+                            <label for="taskAssignee">Assigné à</label>
+                            <input type="text" id="taskAssignee" name="assignee" placeholder="Nom du membre">
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Ajouter la tâche
+                        </button>
+                        <button type="button" id="cancelEdit" class="btn btn-secondary" style="display: none;">
+                            <i class="fas fa-times"></i> Annuler
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Filtres -->
+        <section class="filters-section">
+            <div class="filters-container">
+                <h3><i class="fas fa-filter"></i> Filtres</h3>
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="statusFilter">Statut</label>
+                        <select id="statusFilter">
+                            <option value="all">Tous</option>
+                            <option value="à faire">À faire</option>
+                            <option value="en cours">En cours</option>
+                            <option value="terminé">Terminé</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="priorityFilter">Priorité</label>
+                        <select id="priorityFilter">
+                            <option value="all">Toutes</option>
+                            <option value="basse">Basse</option>
+                            <option value="moyenne">Moyenne</option>
+                            <option value="haute">Haute</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="assigneeFilter">Assigné à</label>
+                        <input type="text" id="assigneeFilter" placeholder="Filtrer par membre">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="dateFilter">Date limite</label>
+                        <select id="dateFilter">
+                            <option value="all">Toutes</option>
+                            <option value="today">Aujourd'hui</option>
+                            <option value="week">Cette semaine</option>
+                            <option value="overdue">En retard</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistiques -->
+        <section class="stats-section">
+            <div class="stats-container">
+                <div class="stat-card">
+                    <i class="fas fa-list-ul"></i>
+                    <div class="stat-info">
+                        <span class="stat-number" id="totalTasks">0</span>
+                        <span class="stat-label">Total</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <div class="stat-info">
+                        <span class="stat-number" id="pendingTasks">0</span>
+                        <span class="stat-label">À faire</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-spinner"></i>
+                    <div class="stat-info">
+                        <span class="stat-number" id="inProgressTasks">0</span>
+                        <span class="stat-label">En cours</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="stat-info">
+                        <span class="stat-number" id="completedTasks">0</span>
+                        <span class="stat-label">Terminées</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Liste des tâches -->
+        <section class="tasks-section">
+            <div class="tasks-container">
+                <div class="tasks-header">
+                    <h3><i class="fas fa-tasks"></i> Tâches</h3>
+                    <div class="tasks-controls">
+                        <button onclick="teamTasks.showTasksDashboard()" class="btn btn-primary btn-sm">
+                            <i class="fas fa-table"></i> Tableau de Bord
+                        </button>
+                        <button onclick="teamTasks.renderTasks()" class="btn btn-secondary btn-sm">
+                            <i class="fas fa-sync-alt"></i> Actualiser
+                        </button>
+                    </div>
+                </div>
+                <div id="tasksList" class="tasks-list">
+                    <!-- Les tâches seront affichées ici dynamiquement -->
+                </div>
+                <div id="noTasks" class="no-tasks" style="display: none;">
+                    <i class="fas fa-inbox"></i>
+                    <p>Aucune tâche trouvée</p>
+                    <p>Ajoutez votre première tâche pour commencer !</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal de confirmation de suppression -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-exclamation-triangle"></i> Confirmer la suppression</h3>
+            <p>Êtes-vous sûr de vouloir supprimer cette tâche ?</p>
+            <div class="modal-actions">
+                <button id="confirmDelete" class="btn btn-danger">
+                    <i class="fas fa-trash"></i> Supprimer
+                </button>
+                <button id="cancelDelete" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Annuler
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

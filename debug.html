@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug TeamTasks</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .debug-info { background: #f0f0f0; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .error { background: #ffe6e6; border-left: 4px solid #ff0000; }
+        .success { background: #e6ffe6; border-left: 4px solid #00ff00; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+        input { padding: 8px; margin: 5px; width: 200px; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Debug TeamTasks</h1>
+    
+    <div class="debug-info">
+        <h3>Test d'Ajout de Tâche</h3>
+        <input type="text" id="taskTitle" placeholder="Titre de la tâche" value="Tâche de test">
+        <input type="text" id="taskDescription" placeholder="Description" value="Description de test">
+        <select id="taskPriority">
+            <option value="basse">Basse</option>
+            <option value="moyenne" selected>Moyenne</option>
+            <option value="haute">Haute</option>
+        </select>
+        <button onclick="testAddTask()">Ajouter Tâche de Test</button>
+        <button onclick="showDebugInfo()">Afficher Info Debug</button>
+        <button onclick="clearTasks()">Vider Toutes les Tâches</button>
+    </div>
+    
+    <div id="debugOutput" class="debug-info">
+        <h3>Sortie Debug</h3>
+        <div id="debugContent">Cliquez sur "Afficher Info Debug" pour voir les informations</div>
+    </div>
+    
+    <div class="debug-info">
+        <h3>Lien vers l'Application</h3>
+        <a href="index.html" target="_blank">Ouvrir TeamTasks dans un nouvel onglet</a>
+    </div>
+
+    <script>
+        // Fonction de test pour ajouter une tâche
+        function testAddTask() {
+            const title = document.getElementById('taskTitle').value;
+            const description = document.getElementById('taskDescription').value;
+            const priority = document.getElementById('taskPriority').value;
+            
+            if (!title) {
+                alert('Le titre est obligatoire !');
+                return;
+            }
+            
+            // Créer une tâche de test
+            const testTask = {
+                id: Date.now().toString(36) + Math.random().toString(36).substr(2),
+                title: title,
+                description: description,
+                priority: priority,
+                deadline: '',
+                assignee: 'Test User',
+                status: 'à faire',
+                createdAt: new Date().toISOString()
+            };
+            
+            // Ajouter à localStorage
+            let tasks = JSON.parse(localStorage.getItem('teamTasks') || '[]');
+            tasks.push(testTask);
+            localStorage.setItem('teamTasks', JSON.stringify(tasks));
+            
+            alert(`Tâche ajoutée ! ID: ${testTask.id}\nTitre: ${testTask.title}\nTotal tâches: ${tasks.length}`);
+            
+            // Vider les champs
+            document.getElementById('taskTitle').value = '';
+            document.getElementById('taskDescription').value = '';
+        }
+        
+        // Afficher les informations de débogage
+        function showDebugInfo() {
+            const tasks = JSON.parse(localStorage.getItem('teamTasks') || '[]');
+            const debugContent = document.getElementById('debugContent');
+            
+            let html = '<h4>Informations de Débogage</h4>';
+            html += `<p><strong>Nombre total de tâches :</strong> ${tasks.length}</p>`;
+            html += `<p><strong>localStorage disponible :</strong> ${typeof(Storage) !== "undefined" ? 'Oui' : 'Non'}</p>`;
+            html += `<p><strong>Taille localStorage :</strong> ${JSON.stringify(tasks).length} caractères</p>`;
+            
+            if (tasks.length > 0) {
+                html += '<h4>Détail des Tâches :</h4>';
+                tasks.forEach((task, index) => {
+                    html += `<div style="border: 1px solid #ccc; margin: 5px; padding: 10px; border-radius: 3px;">`;
+                    html += `<p><strong>Tâche ${index + 1}:</strong></p>`;
+                    html += `<p>ID: ${task.id}</p>`;
+                    html += `<p>Titre: ${task.title}</p>`;
+                    html += `<p>Description: ${task.description}</p>`;
+                    html += `<p>Priorité: ${task.priority}</p>`;
+                    html += `<p>Statut: ${task.status}</p>`;
+                    html += `<p>Créée le: ${task.createdAt}</p>`;
+                    html += '</div>';
+                });
+            } else {
+                html += '<p>Aucune tâche trouvée dans localStorage</p>';
+            }
+            
+            debugContent.innerHTML = html;
+        }
+        
+        // Vider toutes les tâches
+        function clearTasks() {
+            if (confirm('Êtes-vous sûr de vouloir supprimer toutes les tâches ?')) {
+                localStorage.removeItem('teamTasks');
+                alert('Toutes les tâches ont été supprimées !');
+                showDebugInfo();
+            }
+        }
+        
+        // Afficher les infos au chargement
+        window.onload = function() {
+            showDebugInfo();
+        };
+    </script>
+</body>
+</html>

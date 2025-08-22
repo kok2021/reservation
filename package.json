@@ -1,0 +1,37 @@
+{
+  "name": "teamtasks",
+  "version": "1.0.0",
+  "description": "Application web moderne et intuitive pour la gestion de tâches en équipe",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "start:node": "npx http-server -p 8000",
+    "start:php": "php -S localhost:8000",
+    "build": "echo 'Build completed - static files ready'",
+    "test": "echo 'Open test.html in your browser to test the application'"
+  },
+  "keywords": [
+    "task-management",
+    "team-collaboration",
+    "web-app",
+    "javascript",
+    "css",
+    "html"
+  ],
+  "author": "TeamTasks Developer",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/teamtasks.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/teamtasks/issues"
+  },
+  "homepage": "https://github.com/yourusername/teamtasks#readme",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
